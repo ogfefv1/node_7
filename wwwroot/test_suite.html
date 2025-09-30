@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Tester</title>
+</head>
+<body>
+    <h1>Випробування API</h1>
+    <button onclick="testGet()">GET</button>
+    <button onclick="testGet()">POST</button>
+    <button onclick="testGet()">PUT</button>
+    <button onclick="testGet()">PATCH</button>
+    <button onclick="testGet()">DELETE</button>
+    
+    <p id="out"></p>
+    <script>
+        function testPost() {
+            fetch("/api/client", {
+                method: "POST"
+            }).then(r => r.json()).then(j => out.innerText = JSON.stringify(j));
+        }
+
+        function testGet() {
+            fetch(                   // Асинхронне надсилання запитів також відоме як AJAX 
+                "/api/client",       // Адреса запиту (URL)
+            {                        // Параметри запиту
+                method: "GET",       // Метод запиту
+                headers: {           // заголовки
+                    "Connection": "close",
+                    "Accept": "application/json"
+                },
+                // body:             // тіло (якщо дозволяється)
+            })                       // Обробка відповіді відбувається у 2 етапи
+            .then(r => r.text())     // спочатку запускається перетворення text/json/blob
+            .then(j => {             // потім обробляється результат перетворення 
+                out.innerText = j;
+            });
+        }
+    </script>
+</body>
+</html>
